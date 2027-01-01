@@ -1,0 +1,41 @@
+name: Website checks
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  test:
+    name: MesoHub website
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Select trusted generator or maintainer infrastructure
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.id }}
+          SOURCE: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          set -eu
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth=1 --no-tags origin "$BASE" "$GITHUB_SHA"
+          git checkout -q --detach "$BASE"
+          if git diff --quiet HEAD "$GITHUB_SHA" -- registry/index.json; then
+            # Only a listed maintainer may propose infrastructure changes.
+            test "$SOURCE" = "$GITHUB_REPOSITORY"
+            python3 -I -c 'import json,os,sys; sys.exit(int(os.environ["AUTHOR"]) not in json.load(open("registry/policy.json"))["maintainers"])'
+            git checkout -q --detach "$GITHUB_SHA"
+          else
+            # Never check out scripts or templates from a package submission.
+            test "$(git diff --name-only --no-renames HEAD "$GITHUB_SHA")" = registry/index.json
+            test "$(git ls-tree "$GITHUB_SHA" registry/index.json | cut -d' ' -f1)" = 100644
+            test "$(git cat-file -s "$GITHUB_SHA:registry/index.json")" -le 16777216
+            git show "$GITHUB_SHA:registry/index.json" > registry/index.json
+          fi
+      - name: Validate the site without deployment credentials
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-jsonschema
+          ulimit -v 1048576
+          /usr/bin/python3 tests/test_site.py
+          /usr/bin/python3 scripts/build_site.py

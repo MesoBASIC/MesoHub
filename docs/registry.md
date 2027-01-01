@@ -1,4 +1,4 @@
-# Registry v1 · MesoHub 0.1.0
+# Registry v1 · MesoHub 0.2.0
 
 The snapshot at [registry/index.json](../registry/index.json) is UTF-8 JSON. Schema 1 extends MPK 1 registry records. The 32-digit registry id identifies this service. Each accepted update increases revision by one. The [registry schema](../schemas/registry.schema.json) embeds the public [API contract](../schemas/api.schema.json). The [package contract](../schemas/package.schema.json) describes parsed TOML.
 
@@ -8,4 +8,4 @@ The tag and digest-derived archive identify a public GitHub release asset. Check
 
 Official releases are MesoBASIC-owned. Community packages belong to independent publishers. Experimental indicates an evolving interface. Published is eligible, deprecated is usable with a warning, withdrawn is for existing locks only and revoked is blocked. The reason field explains status changes. Keep tombstones indefinitely. A digest verifies bytes relative to the configured snapshot. There are no signatures in this version. An independent HTTPS registry can serve the same structure with its own ID and sibling archives. Future schema revisions can add signed snapshots, mirror sets and publisher attestations.
 
-For a future catalog, render escaped text, group versions by owner and name, resolve dependency edges, display examples only as text and keep status visible. Never execute package HTML. Enable Pages only after reviewing the site builder, CSP, permissions and deployment environment.
+The [catalog](MESOHUB_WEBSITE.md) renders escaped text, groups releases by publisher and name and shows declared dependency constraints. The [editor map](MESOHUB_API_LINKS.md) links exact versions and public symbols to stable routes. Release status remains part of the registry. The website version does not change the registry or API schema.

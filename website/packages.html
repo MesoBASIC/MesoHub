@@ -1,0 +1,11 @@
+<p class="eyebrow">MesoHub registry</p><h1>Packages</h1>
+<p>Search by package, publisher, hardware or public API. Try <b>MoveSprite</b> or <b>VIC-II</b>.</p>
+$search
+<form id="filters" hidden>
+<label>Sort by<select id="order"><option value="score">Relevance</option><option value="name">Package name</option><option value="published">Latest publication</option><option value="updated">Recently updated</option></select></label>
+<label>Compiler<input id="compiler" placeholder="e.g. 0.12.0" maxlength="32" aria-describedby="format"></label>
+<span id="format" class="sr">Enter a stable version with major, minor and patch numbers.</span>
+<button id="reset" type="button">Clear all</button></form>
+<noscript>Use your browser’s Find command to locate a package. Open its page for version history.</noscript>
+<div role="status" aria-live="polite"><h2 id="count">Package index</h2></div>
+$cards

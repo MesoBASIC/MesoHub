@@ -1,0 +1,55 @@
+<p class="eyebrow">Publisher guide · MesoPack 0.2.0</p><h1>Publish a package</h1>
+<p class="lead">Give another programmer a library they can import, inspect and reproduce. You’ll need the development kit, a GitHub account and a public source repository you control.</p>
+<p>A GitHub account is only needed to submit. Anyone can search and install public packages anonymously. The development kit is still private.</p>
+<h2>1. Create a library</h2>
+<cmd>mesopack init my-library
+cd my-library
+mesopack repo add mesohub</cmd>
+<p>Choose a unique name of up to 48 lowercase ASCII characters. Start each part with a letter, use digits and hyphens as needed, and optionally separate a prefix with one dot. Export names must match the library filename and declaration.</p>
+<h2>2. Describe the package</h2>
+<p>Edit the generated manifest. This excerpt illustrates the scaffold. Replace the example details, document hardware and include the full license text in LICENSE. Use a single SPDX identifier for rights you can grant.</p>
+<toml>format = 1
+[package]
+name = "my-library"
+version = "1.0.0"
+type = "library"
+author = "Package author"
+description = "Example increment function"
+license = "0BSD"
+
+[compatibility]
+meso = ">=0.12.0,<1.0.0"
+platform = ["C64"]
+
+[exports]
+libraries = ["MyLibrary"]
+
+[files]
+examples = ["examples/first.meso"]</toml>
+<p>Types include library, hardware, assets, dialect, tools, templates, examples and standard. Tools are inert. Dialects need a converter constraint and definition. See the <a href="https://github.com/MesoBASIC/MesoHub/blob/main/schemas/package.schema.json">manifest specification</a> and <a href="https://github.com/MesoBASIC/MesoHub/blob/main/docs/registry.md">registry contract</a>.</p>
+<p>If your library imports SharedMath, declare its package separately.</p>
+<toml>[dependencies]
+"shared-math" = ">=1.0.0,<2.0.0"</toml>
+<h2>3. Document and test</h2>
+<p>In <code>src/MyLibrary.library</code>, put triple-apostrophe comments directly above each public declaration. Describe inputs, return values, side effects and hardware. The compiler supplies the signatures.</p>
+<basic>''' Add one to a small number.
+''' @param N Input value.
+PUBLIC FUNCTION Increment(N AS WORD) AS WORD
+    RETURN N + 1
+END FUNCTION</basic>
+<p>Explain limits and usage in README.md. Declare complete programs under examples/ and tests/ in the files table. Validate the manifest, compile examples and tests, then build the MPK.</p>
+<cmd>mesopack validate
+mesopack test
+mesopack build</cmd>
+<p>Test runs compilation only. Check behavior separately in an isolated emulator. Inspect every archive entry for credentials, personal data and redistribution rights. Never edit generated API JSON by hand.</p>
+<h2>4. Preview on GitHub</h2>
+<p>Commit the intended public source to a GitHub repository with a default branch. Replace OWNER/REPO with its exact name. Login uses GitHub CLI on your computer. Organizations must arrange numeric account delegation with maintainers first.</p>
+<cmd>mesopack login
+mesopack auth status
+mesopack publish --source OWNER/REPO --dry-run --output proposal.json</cmd>
+<p>Check the local proposal, account, destination, release tag, digest and size. The dry run reads live metadata. The next command asks for confirmation before publishing files publicly.</p>
+<cmd>mesopack publish --source OWNER/REPO</cmd>
+<h2>5. Follow the review</h2>
+<p>A release stores the archive. A fork is your copy of the registry repository. A pull request proposes the listing for review. Open the returned link, include test evidence and respond to requested changes. Only a merge to main registers the package. The next successful Pages deployment updates the catalog.</p>
+<p>For updates, preserve ownership and old releases. Use <code>mesopack diff OLD.mpk NEW.mpk</code>. Increase the major version for breaking changes, minor for compatible additions and patch for fixes. Repeat the checks with a fresh version.</p>
+<p><a href="https://github.com/MesoBASIC/MesoHub/blob/main/CONTRIBUTING.md">Submission details and manual recovery ↗</a> · <a href="${base}security/">Security policy</a></p>
