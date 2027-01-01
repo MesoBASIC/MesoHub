@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "api.schema.json",
+  "title": "MesoPack api v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "compiler": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z_0-9]{0,63}$"
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z_0-9]{0,63}$"
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/symbol"
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "meso": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mesoconvert": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "reu_kb": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "meso",
+        "platform"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "compiler",
+    "namespace",
+    "imports",
+    "symbols"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "file",
+        "line",
+        "column"
+      ],
+      "additionalProperties": false
+    },
+    "symbol": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z_0-9]{0,63}$"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "deprecated": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visibility": {
+          "const": "public"
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "procedure",
+            "record",
+            "variable",
+            "asset",
+            "constant"
+          ]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z_0-9]{0,63}$"
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capacity": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "location": {
+                "$ref": "#/$defs/location"
+              },
+              "description": {
+                "type": "string"
+              },
+              "byref": {
+                "type": "boolean"
+              },
+              "optional": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "byref"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "returnType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z_0-9]{0,63}$"
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capacity": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "location": {
+                "$ref": "#/$defs/location"
+              },
+              "description": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "deprecated": {
+                "type": "boolean"
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "offset",
+              "location"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lower": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "upper": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "lower",
+              "upper"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "elementType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "access": {
+          "enum": [
+            "READONLY",
+            "WRITEONLY",
+            "READWRITE"
+          ]
+        },
+        "value": {
+          "type": [
+            "integer",
+            "boolean"
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interrupt": {
+          "type": "boolean"
+        },
+        "overlay": {
+          "type": "string"
+        },
+        "intrinsic": {
+          "type": "boolean"
+        },
+        "zeropage": {
+          "type": "boolean"
+        },
+        "foreground": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "object"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "visibility",
+        "description",
+        "tags",
+        "deprecated"
+      ],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "function",
+                  "procedure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "parameters",
+              "returnType"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "record"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fields",
+              "size"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "variable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "type",
+              "access"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "constant"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value",
+              "type"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "asset"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path",
+              "format",
+              "metadata",
+              "sha256"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

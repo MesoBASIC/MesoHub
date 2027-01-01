@@ -1,0 +1,53 @@
+{
+  "maintainers": [
+    35403899
+  ],
+  "organizations": {
+    "376469449": [
+      35403899
+    ]
+  },
+  "official": [
+    "game-utilities",
+    "level-assets",
+    "package-a",
+    "package-b",
+    "shared-math",
+    "sprite-manager"
+  ],
+  "reserved": [
+    "AUDIO",
+    "BASICV2COMPATIBILITY",
+    "C64HARDWARE",
+    "CIAHARDWARE",
+    "CONSOLE",
+    "CPUHARDWARE",
+    "DMABENCH",
+    "EXTENDEDMEMORY",
+    "FASTHARDWARE",
+    "FASTMATH",
+    "FIXEDPOINT",
+    "FLOATMATH",
+    "GRAPHICS",
+    "HARDWARE",
+    "INPUT",
+    "INTERRUPTS",
+    "LEVELS",
+    "MATH",
+    "MATHENGINE",
+    "MEMORY",
+    "OVERLAY",
+    "REU",
+    "REUASSETS",
+    "REUHARDWARE",
+    "REUSTREAM",
+    "REUTIMING",
+    "SIDHARDWARE",
+    "STANDARD",
+    "STRINGS",
+    "TIMELINE",
+    "TIMERS",
+    "TIMING",
+    "VECTORMATH"
+  ]
+}
