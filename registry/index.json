@@ -1,6 +1,993 @@
 {
-  "schema": 1,
   "id": "3799162b443045faab97b11bc8a8e9a0",
-  "revision": 0,
-  "packages": []
+  "packages": [
+    {
+      "api": {
+        "FlightPaths": {
+          "compatibility": {
+            "meso": ">=0.12.0,<1.0.0",
+            "platform": [
+              "C64"
+            ],
+            "reu_kb": 0
+          },
+          "compiler": "0.12.0",
+          "imports": [],
+          "namespace": "FlightPaths",
+          "schema": 1,
+          "symbols": [
+            {
+              "deprecated": false,
+              "description": "Reflect a repeating phase into the range 0 to 124.",
+              "id": "FLIGHTPATHS.FOLD",
+              "interrupt": false,
+              "kind": "function",
+              "location": {
+                "column": 17,
+                "file": "src/FlightPaths.library",
+                "line": 3
+              },
+              "name": "Fold",
+              "overlay": "",
+              "parameters": [
+                {
+                  "byref": false,
+                  "description": "",
+                  "location": {
+                    "column": 22,
+                    "file": "src/FlightPaths.library",
+                    "line": 3
+                  },
+                  "name": "Phase",
+                  "type": "BYTE"
+                }
+              ],
+              "returnType": "BYTE",
+              "tags": {},
+              "visibility": "public"
+            }
+          ]
+        },
+        "GameUtilities": {
+          "compatibility": {
+            "meso": ">=0.12.0,<1.0.0",
+            "platform": [
+              "C64"
+            ],
+            "reu_kb": 0
+          },
+          "compiler": "0.12.0",
+          "imports": [
+            "SHAREDMATH"
+          ],
+          "namespace": "GameUtilities",
+          "schema": 1,
+          "symbols": [
+            {
+              "deprecated": false,
+              "description": "",
+              "id": "GAMEUTILITIES.MAXPLAYERS",
+              "kind": "constant",
+              "location": {
+                "column": 14,
+                "file": "src/GameUtilities.library",
+                "line": 3
+              },
+              "name": "MaxPlayers",
+              "tags": {},
+              "type": "BYTE",
+              "value": 4,
+              "visibility": "public"
+            },
+            {
+              "deprecated": false,
+              "description": "",
+              "fields": [
+                {
+                  "deprecated": false,
+                  "description": "",
+                  "location": {
+                    "column": 5,
+                    "file": "src/GameUtilities.library",
+                    "line": 5
+                  },
+                  "name": "X",
+                  "offset": 0,
+                  "tags": {},
+                  "type": "WORD"
+                },
+                {
+                  "deprecated": false,
+                  "description": "",
+                  "location": {
+                    "column": 5,
+                    "file": "src/GameUtilities.library",
+                    "line": 6
+                  },
+                  "name": "Y",
+                  "offset": 2,
+                  "tags": {},
+                  "type": "BYTE"
+                }
+              ],
+              "id": "GAMEUTILITIES.POSITION",
+              "kind": "record",
+              "location": {
+                "column": 13,
+                "file": "src/GameUtilities.library",
+                "line": 4
+              },
+              "name": "Position",
+              "size": 3,
+              "tags": {},
+              "visibility": "public"
+            },
+            {
+              "deprecated": false,
+              "description": "Status of a pilot in the formation.",
+              "fields": [
+                {
+                  "deprecated": false,
+                  "description": "",
+                  "location": {
+                    "column": 5,
+                    "file": "src/GameUtilities.library",
+                    "line": 10
+                  },
+                  "name": "Location",
+                  "offset": 0,
+                  "tags": {},
+                  "type": "GAMEUTILITIES.POSITION"
+                },
+                {
+                  "capacity": 8,
+                  "deprecated": false,
+                  "description": "",
+                  "location": {
+                    "column": 5,
+                    "file": "src/GameUtilities.library",
+                    "line": 11
+                  },
+                  "name": "Callsign",
+                  "offset": 3,
+                  "tags": {},
+                  "type": "STRING(8)"
+                },
+                {
+                  "deprecated": false,
+                  "description": "",
+                  "location": {
+                    "column": 5,
+                    "file": "src/GameUtilities.library",
+                    "line": 12
+                  },
+                  "name": "Health",
+                  "offset": 12,
+                  "tags": {},
+                  "type": "BYTE"
+                },
+                {
+                  "deprecated": false,
+                  "description": "",
+                  "location": {
+                    "column": 5,
+                    "file": "src/GameUtilities.library",
+                    "line": 13
+                  },
+                  "name": "Score",
+                  "offset": 13,
+                  "tags": {},
+                  "type": "WORD"
+                },
+                {
+                  "deprecated": false,
+                  "description": "",
+                  "location": {
+                    "column": 5,
+                    "file": "src/GameUtilities.library",
+                    "line": 14
+                  },
+                  "name": "Active",
+                  "offset": 15,
+                  "tags": {},
+                  "type": "BOOLEAN"
+                }
+              ],
+              "id": "GAMEUTILITIES.PLAYER",
+              "kind": "record",
+              "location": {
+                "column": 13,
+                "file": "src/GameUtilities.library",
+                "line": 9
+              },
+              "name": "Player",
+              "size": 16,
+              "tags": {},
+              "visibility": "public"
+            },
+            {
+              "access": "READWRITE",
+              "deprecated": false,
+              "description": "",
+              "dimensions": [
+                {
+                  "lower": 0,
+                  "upper": 3
+                }
+              ],
+              "elementType": "GAMEUTILITIES.PLAYER",
+              "foreground": false,
+              "id": "GAMEUTILITIES.PLAYERS",
+              "kind": "variable",
+              "location": {
+                "column": 12,
+                "file": "src/GameUtilities.library",
+                "line": 16
+              },
+              "name": "Players",
+              "tags": {},
+              "type": "GAMEUTILITIES.PLAYER",
+              "visibility": "public",
+              "zeropage": false
+            },
+            {
+              "deprecated": false,
+              "description": "Add double the pickup value to this pilot.",
+              "id": "GAMEUTILITIES.REWARD",
+              "interrupt": false,
+              "kind": "procedure",
+              "location": {
+                "column": 12,
+                "file": "src/GameUtilities.library",
+                "line": 21
+              },
+              "name": "Reward",
+              "overlay": "",
+              "parameters": [
+                {
+                  "byref": true,
+                  "description": "Mutable player state.",
+                  "location": {
+                    "column": 25,
+                    "file": "src/GameUtilities.library",
+                    "line": 21
+                  },
+                  "name": "Pilot",
+                  "type": "GAMEUTILITIES.PLAYER"
+                },
+                {
+                  "byref": false,
+                  "description": "Base pickup value.",
+                  "location": {
+                    "column": 42,
+                    "file": "src/GameUtilities.library",
+                    "line": 21
+                  },
+                  "name": "Points",
+                  "type": "BYTE"
+                }
+              ],
+              "returnType": "VOID",
+              "tags": {
+                "sideeffect": [
+                  "Increases the score."
+                ]
+              },
+              "visibility": "public"
+            },
+            {
+              "deprecated": true,
+              "description": "",
+              "id": "GAMEUTILITIES.BONUS",
+              "interrupt": false,
+              "kind": "function",
+              "location": {
+                "column": 17,
+                "file": "src/GameUtilities.library",
+                "line": 25
+              },
+              "name": "Bonus",
+              "overlay": "",
+              "parameters": [
+                {
+                  "byref": false,
+                  "description": "",
+                  "location": {
+                    "column": 23,
+                    "file": "src/GameUtilities.library",
+                    "line": 25
+                  },
+                  "name": "Points",
+                  "type": "BYTE"
+                }
+              ],
+              "returnType": "WORD",
+              "tags": {
+                "deprecated": [
+                  "Use SharedMath.Twice for new code."
+                ]
+              },
+              "visibility": "public"
+            }
+          ]
+        }
+      },
+      "apiSchema": 1,
+      "archive": "97df5656df8aefc4d94627bf7679cffff74f60a652fc2f3b6ef903b3a04ef4ee.mpk",
+      "category": "games",
+      "classification": "official",
+      "compatibility": {
+        "meso": ">=0.12.0,<1.0.0",
+        "platform": [
+          "C64"
+        ],
+        "reu_kb": 0
+      },
+      "dependencies": {
+        "shared-math": ">=1.0.0,<2.0.0"
+      },
+      "dialect": null,
+      "documentation": [
+        "README.md",
+        "docs/GameUtilities.md",
+        "docs/FlightPaths.md"
+      ],
+      "download": "https://github.com/MesoBASIC/MesoHub/releases/download/packages-1.0.0/97df5656df8aefc4d94627bf7679cffff74f60a652fc2f3b6ef903b3a04ef4ee.mpk",
+      "exports": [
+        "GameUtilities",
+        "FlightPaths"
+      ],
+      "files": {},
+      "format": 1,
+      "name": "game-utilities",
+      "package": {
+        "author": "Meso BASIC examples",
+        "description": "Player records and mirrored flight coordinates.",
+        "license": "0BSD",
+        "name": "game-utilities",
+        "type": "library",
+        "version": "1.0.0"
+      },
+      "published": "2027-01-01",
+      "publisher": {
+        "id": 376469449,
+        "login": "MesoBASIC"
+      },
+      "reason": "",
+      "sha256": "97df5656df8aefc4d94627bf7679cffff74f60a652fc2f3b6ef903b3a04ef4ee",
+      "size": 5550,
+      "source": "MesoBASIC/MesoHub",
+      "sourceId": 1520962348,
+      "status": "published",
+      "tag": "packages-1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "api": {
+        "LevelAssets": {
+          "compatibility": {
+            "meso": ">=0.12.0,<1.0.0",
+            "platform": [
+              "C64"
+            ],
+            "requires": [
+              "VIC-II"
+            ],
+            "reu_kb": 0
+          },
+          "compiler": "0.12.0",
+          "imports": [],
+          "namespace": "LevelAssets",
+          "schema": 1,
+          "symbols": [
+            {
+              "deprecated": false,
+              "description": "An aligned starship, pointing to the right. Pass the pointer to ShowSprite.",
+              "format": "BINARY",
+              "id": "LEVELASSETS.STARSHIP",
+              "kind": "asset",
+              "location": {
+                "column": 14,
+                "file": "src/LevelAssets.library",
+                "line": 4
+              },
+              "metadata": {
+                "ALIGNMENT": 64,
+                "SIZE": 64
+              },
+              "name": "Starship",
+              "options": {
+                "ALIGN": 64,
+                "AT": 12288
+              },
+              "path": "../assets/starship.bin",
+              "sha256": "0952c36d71c7e05bdf71034fd0c0a927d8c2369edfd7682f615d07cb9864fc1b",
+              "tags": {
+                "hardware": [
+                  "VIC-II bank zero"
+                ]
+              },
+              "type": "POINTER",
+              "visibility": "public"
+            }
+          ]
+        }
+      },
+      "apiSchema": 1,
+      "archive": "8da6e105a5a7d2dd3373de7da5cd611871626f9ef4dcc95234cb0e9e6c65939b.mpk",
+      "category": "graphics",
+      "classification": "official",
+      "compatibility": {
+        "meso": ">=0.12.0,<1.0.0",
+        "platform": [
+          "C64"
+        ],
+        "requires": [
+          "VIC-II"
+        ],
+        "reu_kb": 0
+      },
+      "dependencies": {},
+      "dialect": null,
+      "documentation": [
+        "README.md",
+        "docs/LevelAssets.md"
+      ],
+      "download": "https://github.com/MesoBASIC/MesoHub/releases/download/packages-1.0.0/8da6e105a5a7d2dd3373de7da5cd611871626f9ef4dcc95234cb0e9e6c65939b.mpk",
+      "exports": [
+        "LevelAssets"
+      ],
+      "files": {
+        "assets": [
+          "assets/starship.bin"
+        ]
+      },
+      "format": 1,
+      "name": "level-assets",
+      "package": {
+        "author": "Meso BASIC examples",
+        "description": "Original 24 by 21 single-color VIC-II starship pattern.",
+        "license": "0BSD",
+        "name": "level-assets",
+        "type": "assets",
+        "version": "1.0.0"
+      },
+      "published": "2027-01-01",
+      "publisher": {
+        "id": 376469449,
+        "login": "MesoBASIC"
+      },
+      "reason": "",
+      "sha256": "8da6e105a5a7d2dd3373de7da5cd611871626f9ef4dcc95234cb0e9e6c65939b",
+      "size": 2871,
+      "source": "MesoBASIC/MesoHub",
+      "sourceId": 1520962348,
+      "status": "published",
+      "tag": "packages-1.0.0",
+      "type": "assets",
+      "version": "1.0.0"
+    },
+    {
+      "api": {
+        "PackageA": {
+          "compatibility": {
+            "meso": ">=0.12.0,<1.0.0",
+            "platform": [
+              "C64"
+            ],
+            "reu_kb": 0
+          },
+          "compiler": "0.12.0",
+          "imports": [
+            "SHAREDMATH"
+          ],
+          "namespace": "PackageA",
+          "schema": 1,
+          "symbols": [
+            {
+              "deprecated": false,
+              "description": "",
+              "id": "PACKAGEA.PORTX",
+              "interrupt": false,
+              "kind": "function",
+              "location": {
+                "column": 17,
+                "file": "src/PackageA.library",
+                "line": 3
+              },
+              "name": "PortX",
+              "overlay": "",
+              "parameters": [
+                {
+                  "byref": false,
+                  "description": "",
+                  "location": {
+                    "column": 23,
+                    "file": "src/PackageA.library",
+                    "line": 3
+                  },
+                  "name": "Tick",
+                  "type": "BYTE"
+                }
+              ],
+              "returnType": "WORD",
+              "tags": {},
+              "visibility": "public"
+            }
+          ]
+        }
+      },
+      "apiSchema": 1,
+      "archive": "cabb99e87281599c9f9273dad92f8ca23e25c9e53a5e2fcf90247646cc6329e0.mpk",
+      "category": "games",
+      "classification": "official",
+      "compatibility": {
+        "meso": ">=0.12.0,<1.0.0",
+        "platform": [
+          "C64"
+        ],
+        "reu_kb": 0
+      },
+      "dependencies": {
+        "shared-math": ">=1.0.0,<2.0.0"
+      },
+      "dialect": null,
+      "documentation": [
+        "README.md",
+        "docs/PackageA.md"
+      ],
+      "download": "https://github.com/MesoBASIC/MesoHub/releases/download/packages-1.0.0/cabb99e87281599c9f9273dad92f8ca23e25c9e53a5e2fcf90247646cc6329e0.mpk",
+      "exports": [
+        "PackageA"
+      ],
+      "files": {},
+      "format": 1,
+      "name": "package-a",
+      "package": {
+        "author": "Meso BASIC examples",
+        "description": "Port flight path for the diamond demo.",
+        "license": "0BSD",
+        "name": "package-a",
+        "type": "library",
+        "version": "1.0.0"
+      },
+      "published": "2027-01-01",
+      "publisher": {
+        "id": 376469449,
+        "login": "MesoBASIC"
+      },
+      "reason": "",
+      "sha256": "cabb99e87281599c9f9273dad92f8ca23e25c9e53a5e2fcf90247646cc6329e0",
+      "size": 2352,
+      "source": "MesoBASIC/MesoHub",
+      "sourceId": 1520962348,
+      "status": "published",
+      "tag": "packages-1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "api": {
+        "PackageB": {
+          "compatibility": {
+            "meso": ">=0.12.0,<1.0.0",
+            "platform": [
+              "C64"
+            ],
+            "reu_kb": 0
+          },
+          "compiler": "0.12.0",
+          "imports": [
+            "SHAREDMATH"
+          ],
+          "namespace": "PackageB",
+          "schema": 1,
+          "symbols": [
+            {
+              "deprecated": false,
+              "description": "",
+              "id": "PACKAGEB.STARBOARDX",
+              "interrupt": false,
+              "kind": "function",
+              "location": {
+                "column": 17,
+                "file": "src/PackageB.library",
+                "line": 3
+              },
+              "name": "StarboardX",
+              "overlay": "",
+              "parameters": [
+                {
+                  "byref": false,
+                  "description": "",
+                  "location": {
+                    "column": 28,
+                    "file": "src/PackageB.library",
+                    "line": 3
+                  },
+                  "name": "Tick",
+                  "type": "BYTE"
+                }
+              ],
+              "returnType": "WORD",
+              "tags": {},
+              "visibility": "public"
+            }
+          ]
+        }
+      },
+      "apiSchema": 1,
+      "archive": "e62a59f9c97042e506862b0ac0b001d57d108e80fb5bb564977c1a6a7833f6f1.mpk",
+      "category": "games",
+      "classification": "official",
+      "compatibility": {
+        "meso": ">=0.12.0,<1.0.0",
+        "platform": [
+          "C64"
+        ],
+        "reu_kb": 0
+      },
+      "dependencies": {
+        "shared-math": ">=1.0.0,<2.0.0"
+      },
+      "dialect": null,
+      "documentation": [
+        "README.md",
+        "docs/PackageB.md"
+      ],
+      "download": "https://github.com/MesoBASIC/MesoHub/releases/download/packages-1.0.0/e62a59f9c97042e506862b0ac0b001d57d108e80fb5bb564977c1a6a7833f6f1.mpk",
+      "exports": [
+        "PackageB"
+      ],
+      "files": {},
+      "format": 1,
+      "name": "package-b",
+      "package": {
+        "author": "Meso BASIC examples",
+        "description": "Starboard flight path for the diamond demo.",
+        "license": "0BSD",
+        "name": "package-b",
+        "type": "library",
+        "version": "1.0.0"
+      },
+      "published": "2027-01-01",
+      "publisher": {
+        "id": 376469449,
+        "login": "MesoBASIC"
+      },
+      "reason": "",
+      "sha256": "e62a59f9c97042e506862b0ac0b001d57d108e80fb5bb564977c1a6a7833f6f1",
+      "size": 2383,
+      "source": "MesoBASIC/MesoHub",
+      "sourceId": 1520962348,
+      "status": "published",
+      "tag": "packages-1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "api": {
+        "SharedMath": {
+          "compatibility": {
+            "meso": ">=0.12.0,<1.0.0",
+            "platform": [
+              "C64"
+            ],
+            "reu_kb": 0
+          },
+          "compiler": "0.12.0",
+          "imports": [],
+          "namespace": "SharedMath",
+          "schema": 1,
+          "symbols": [
+            {
+              "deprecated": false,
+              "description": "Doubles a small screen coordinate.",
+              "id": "SHAREDMATH.TWICE",
+              "interrupt": false,
+              "kind": "function",
+              "location": {
+                "column": 17,
+                "file": "src/SharedMath.library",
+                "line": 5
+              },
+              "name": "Twice",
+              "overlay": "",
+              "parameters": [
+                {
+                  "byref": false,
+                  "description": "Value in the range 0 through 32767.",
+                  "location": {
+                    "column": 23,
+                    "file": "src/SharedMath.library",
+                    "line": 5
+                  },
+                  "name": "N",
+                  "type": "WORD"
+                }
+              ],
+              "returnType": "WORD",
+              "tags": {
+                "return": [
+                  "Twice N."
+                ]
+              },
+              "visibility": "public"
+            }
+          ]
+        }
+      },
+      "apiSchema": 1,
+      "archive": "a2b2a464ba0e7aa5cea8e30204a05c065c52279a29510635939dcb2a3ced460d.mpk",
+      "category": "math",
+      "classification": "official",
+      "compatibility": {
+        "meso": ">=0.12.0,<1.0.0",
+        "platform": [
+          "C64"
+        ],
+        "reu_kb": 0
+      },
+      "dependencies": {},
+      "dialect": null,
+      "documentation": [
+        "README.md",
+        "docs/SharedMath.md"
+      ],
+      "download": "https://github.com/MesoBASIC/MesoHub/releases/download/packages-1.0.0/a2b2a464ba0e7aa5cea8e30204a05c065c52279a29510635939dcb2a3ced460d.mpk",
+      "exports": [
+        "SharedMath"
+      ],
+      "files": {},
+      "format": 1,
+      "name": "shared-math",
+      "package": {
+        "author": "Meso BASIC examples",
+        "description": "A small unsigned arithmetic kernel.",
+        "license": "0BSD",
+        "name": "shared-math",
+        "type": "library",
+        "version": "1.0.0"
+      },
+      "published": "2027-01-01",
+      "publisher": {
+        "id": 376469449,
+        "login": "MesoBASIC"
+      },
+      "reason": "",
+      "sha256": "a2b2a464ba0e7aa5cea8e30204a05c065c52279a29510635939dcb2a3ced460d",
+      "size": 2561,
+      "source": "MesoBASIC/MesoHub",
+      "sourceId": 1520962348,
+      "status": "published",
+      "tag": "packages-1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "api": {
+        "SpriteManager": {
+          "compatibility": {
+            "meso": ">=0.12.0,<1.0.0",
+            "platform": [
+              "C64"
+            ],
+            "requires": [
+              "VIC-II"
+            ],
+            "reu_kb": 0
+          },
+          "compiler": "0.12.0",
+          "imports": [
+            "GRAPHICS"
+          ],
+          "namespace": "SpriteManager",
+          "schema": 1,
+          "symbols": [
+            {
+              "access": "READWRITE",
+              "address": 53269,
+              "deprecated": false,
+              "description": "",
+              "foreground": false,
+              "id": "SPRITEMANAGER.SPRITEMASK",
+              "kind": "variable",
+              "location": {
+                "column": 12,
+                "file": "src/SpriteManager.library",
+                "line": 3
+              },
+              "name": "SpriteMask",
+              "tags": {},
+              "type": "BYTE",
+              "visibility": "public",
+              "zeropage": false
+            },
+            {
+              "deprecated": false,
+              "description": "Moves a sprite on the current screen.",
+              "id": "SPRITEMANAGER.MOVESPRITE",
+              "interrupt": false,
+              "kind": "procedure",
+              "location": {
+                "column": 12,
+                "file": "src/SpriteManager.library",
+                "line": 15
+              },
+              "name": "MoveSprite",
+              "overlay": "",
+              "parameters": [
+                {
+                  "byref": false,
+                  "description": "Hardware sprite number (0 through 7).",
+                  "location": {
+                    "column": 23,
+                    "file": "src/SpriteManager.library",
+                    "line": 15
+                  },
+                  "name": "Index",
+                  "type": "BYTE"
+                },
+                {
+                  "byref": false,
+                  "description": "Horizontal position (0 through 511).",
+                  "location": {
+                    "column": 38,
+                    "file": "src/SpriteManager.library",
+                    "line": 15
+                  },
+                  "name": "X",
+                  "type": "WORD"
+                },
+                {
+                  "byref": false,
+                  "description": "Vertical position (0 through 255).",
+                  "location": {
+                    "column": 49,
+                    "file": "src/SpriteManager.library",
+                    "line": 15
+                  },
+                  "name": "Y",
+                  "type": "BYTE"
+                }
+              ],
+              "returnType": "VOID",
+              "tags": {
+                "example": [
+                  "SpriteManager.MoveSprite(0, 160, 100)"
+                ],
+                "hardware": [
+                  "VIC-II"
+                ],
+                "requires": [
+                  "Bank zero for the example pattern."
+                ],
+                "see": [
+                  "ShowSprite"
+                ],
+                "sideeffect": [
+                  "Writes VIC-II X, Y and high X registers."
+                ],
+                "since": [
+                  "1.0.0"
+                ],
+                "warning": [
+                  "Synchronize updates with the raster."
+                ]
+              },
+              "visibility": "public"
+            },
+            {
+              "deprecated": false,
+              "description": "Select one 64-byte aligned monochrome pattern and enable the sprite.",
+              "id": "SPRITEMANAGER.SHOWSPRITE",
+              "interrupt": false,
+              "kind": "procedure",
+              "location": {
+                "column": 12,
+                "file": "src/SpriteManager.library",
+                "line": 19
+              },
+              "name": "ShowSprite",
+              "overlay": "",
+              "parameters": [
+                {
+                  "byref": false,
+                  "description": "",
+                  "location": {
+                    "column": 23,
+                    "file": "src/SpriteManager.library",
+                    "line": 19
+                  },
+                  "name": "Index",
+                  "type": "BYTE"
+                },
+                {
+                  "byref": false,
+                  "description": "",
+                  "location": {
+                    "column": 38,
+                    "file": "src/SpriteManager.library",
+                    "line": 19
+                  },
+                  "name": "Image",
+                  "type": "POINTER"
+                },
+                {
+                  "byref": false,
+                  "description": "",
+                  "location": {
+                    "column": 56,
+                    "file": "src/SpriteManager.library",
+                    "line": 19
+                  },
+                  "name": "Ink",
+                  "type": "BYTE"
+                }
+              ],
+              "returnType": "VOID",
+              "tags": {},
+              "visibility": "public"
+            }
+          ]
+        }
+      },
+      "apiSchema": 1,
+      "archive": "76b8a4dd424efec4c3946c2a1f0779ab12d5b1107c63cf1d29eb413350db5d81.mpk",
+      "category": "sprites",
+      "classification": "official",
+      "compatibility": {
+        "meso": ">=0.12.0,<1.0.0",
+        "platform": [
+          "C64"
+        ],
+        "requires": [
+          "VIC-II"
+        ],
+        "reu_kb": 0
+      },
+      "dependencies": {},
+      "dialect": null,
+      "documentation": [
+        "README.md",
+        "docs/SpriteManager.md"
+      ],
+      "download": "https://github.com/MesoBASIC/MesoHub/releases/download/packages-1.0.0/76b8a4dd424efec4c3946c2a1f0779ab12d5b1107c63cf1d29eb413350db5d81.mpk",
+      "exports": [
+        "SpriteManager"
+      ],
+      "files": {
+        "examples": [
+          "examples/BasicSprite.meso"
+        ]
+      },
+      "format": 1,
+      "name": "sprite-manager",
+      "package": {
+        "author": "Meso BASIC examples",
+        "description": "Move and display VIC-II sprites in the first bank.",
+        "license": "0BSD",
+        "name": "sprite-manager",
+        "type": "hardware",
+        "version": "1.0.0"
+      },
+      "published": "2027-01-01",
+      "publisher": {
+        "id": 376469449,
+        "login": "MesoBASIC"
+      },
+      "reason": "",
+      "sha256": "76b8a4dd424efec4c3946c2a1f0779ab12d5b1107c63cf1d29eb413350db5d81",
+      "size": 4141,
+      "source": "MesoBASIC/MesoHub",
+      "sourceId": 1520962348,
+      "status": "published",
+      "tag": "packages-1.0.0",
+      "type": "hardware",
+      "version": "1.0.0"
+    }
+  ],
+  "revision": 1,
+  "schema": 1
 }
