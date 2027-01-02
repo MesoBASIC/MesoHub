@@ -86,6 +86,61 @@ class Portal(unittest.TestCase):
             build(self.path,output=dest)
         self.assertFalse((root/"extra").exists())
 
+    def test_launch_overviews(self):
+        files = self.compile()
+        self.assertEqual(len(self.rows), 6)
+        for row in self.rows:
+            for route in ("", "1.0.0/"):
+                page = files[f'packages/{row["name"]}/{route}index.html']
+                self.assertIn(b'<h2>Overview</h2><p>', page)
+                self.assertNotIn(b"REU", page)
+        for path in ("index.html", "packages/index.html"):
+            self.assertNotIn(b"REU", files[path])
+        for record in json.loads(files["search.json"])["packages"]:
+            self.assertNotIn("reu", record["text"])
+
+    def test_author_overview(self):
+        new = deepcopy(self.row)
+        new["package"]["version"] = new["version"] = "1.1.0"
+        new["package"]["description"] = "Draw a ship.\r\n \r\nNavigate <rocks> & stars.\n\n\nFire lasers."
+        self.rows.append(new)
+        files = self.compile()
+        for path in ("index.html", "packages/index.html", "publishers/376469449/index.html"):
+            self.assertIn(b"Draw a ship.", files[path])
+            self.assertNotIn(b"Navigate", files[path])
+        for route in ("", "1.1.0/"):
+            page = files[f"packages/sprite-manager/{route}index.html"]
+            self.assertIn(b'<meta name="description" content="Draw a ship.">', page)
+            self.assertIn(b"<p>Navigate &lt;rocks&gt; &amp; stars.</p><p>Fire lasers.</p>", page)
+            self.assertNotIn(b"projectile",page)
+        self.assertNotIn(b"Navigate", files["packages/sprite-manager/1.0.0/index.html"])
+        results = json.loads(files["search.json"])["packages"]
+        self.assertEqual([r["version"] for r in results if "lasers" in r["text"]], ["1.1.0"])
+        new["package"]["description"] = "A single paragraph."
+        page = self.compile()["packages/sprite-manager/index.html"]
+        self.assertIn(b"<h2>Overview</h2><p>A single paragraph.</p>", page)
+        self.assertNotIn(b"projectile",page)
+
+    def test_reu_labels(self):
+        c = self.row["compatibility"]
+        self.row["api"]["SpriteManager"]["compatibility"] = c
+        del c["reu_kb"]
+        c["optional"] = ["SID", "REU"]
+        page = self.compile()["packages/sprite-manager/index.html"]
+        self.assertNotIn(b"REU", page)
+        self.assertIn(b"<dd>SID</dd>", page)
+        c["reu_kb"] = 512
+        files = self.compile()
+        for path in ("index.html", "packages/index.html"):
+            self.assertIn("<small>C64 · VIC-II · REU</small>".encode(), files[path])
+        self.assertIn(b"512 KiB REU", files["packages/sprite-manager/index.html"])
+        results = json.loads(files["search.json"])["packages"]
+        self.assertEqual([r["name"] for r in results if r["reu"] == "Required"], ["sprite-manager"])
+        c["requires"].append("REU")
+        self.assertEqual(self.compile()["packages/sprite-manager/index.html"].count(b"REU"), 1)
+        del c["reu_kb"]
+        self.assertIn("VIC-II · REU</dd>".encode(), self.compile()["packages/sprite-manager/index.html"])
+
     def test_empty(self):
         self.rows.clear()
         files = self.compile()

@@ -7,14 +7,20 @@ cd my-library
 mesopack repo add mesohub</cmd>
 <p>Choose a unique name of up to 48 lowercase ASCII characters. Start each part with a letter, use digits and hyphens as needed, and optionally separate a prefix with one dot. Export names must match the library filename and declaration.</p>
 <h2>2. Describe the package</h2>
-<p>Edit the generated manifest. This excerpt illustrates the scaffold. Replace the example details, document hardware and include the full license text in LICENSE. Use a single SPDX identifier for rights you can grant.</p>
+<p>Write the description in <code>mesopackage.toml</code> when you create the package. Start with a one-sentence summary for catalog cards. Leave a blank line, then explain what the library helps someone build and how to get started. MesoHub shows those paragraphs under Overview and searches the full text.</p>
+<p>Use triple quotes for a multiline description. Write plain text. The description travels with the package, so there is no separate website form.</p>
 <toml>format = 1
 [package]
 name = "my-library"
 version = "1.0.0"
 type = "library"
 author = "Package author"
-description = "Example increment function"
+description = """
+Add one to a counter.
+
+Use this library to count laps in a race. After each lap, call
+MyLibrary.Increment with the current count and save the result.
+"""
 license = "0BSD"
 
 [compatibility]
@@ -26,6 +32,7 @@ libraries = ["MyLibrary"]
 
 [files]
 examples = ["examples/first.meso"]</toml>
+<p>Replace the example details and document required hardware. If the package needs a RAM Expansion Unit (REU), set <code>reu_kb</code> in the compatibility table to the minimum size in KiB. Otherwise omit it or use zero. Include the full license text in LICENSE and use a single SPDX identifier for rights you can grant.</p>
 <p>Types include library, hardware, assets, dialect, tools, templates, examples and standard. Tools are inert. Dialects need a converter constraint and definition. See the <a href="https://github.com/MesoBASIC/MesoHub/blob/main/schemas/package.schema.json">manifest specification</a> and <a href="https://github.com/MesoBASIC/MesoHub/blob/main/docs/registry.md">registry contract</a>.</p>
 <p>If your library imports SharedMath, declare its package separately.</p>
 <toml>[dependencies]
