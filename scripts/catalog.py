@@ -57,11 +57,56 @@ def preferred(rows):
                                      r["status"] != "published"))
 
 
-def machine(row):
+# Usage examples for the six immutable launch releases, which only shipped a
+# summary. New releases supply their own paragraphs in package.description.
+LAUNCH_EXAMPLES = {
+    "game-utilities": (
+        "Keep track of up to four pilots in a game. Each player record holds a callsign, position, "
+        "health, score and active flag. Call Reward when a pilot collects a pickup, or use "
+        "FlightPaths.Fold to move a formation back and forth."),
+    "level-assets": (
+        "Give a ship a visible shape while you prototype a space game. Pass LevelAssets.Starship "
+        "to SpriteManager.ShowSprite with a sprite number and color. The right-facing ship is "
+        "already aligned for the VIC-II in bank zero."),
+    "package-a": (
+        "Move a ship in from the left of the screen. Pass a rising tick count to PackageA.PortX "
+        "to get its horizontal coordinate. Pair it with package-b to see how both flight paths "
+        "can use one copy of shared-math."),
+    "package-b": (
+        "Move a ship in from the right of the screen. Give PackageB.StarboardX the same tick "
+        "count as PackageA.PortX to make the ships approach each other. Install both packages "
+        "to see how MesoPack resolves their shared dependency."),
+    "shared-math": (
+        "Use SharedMath.Twice to double a coordinate or calculate a double-points bonus. "
+        "Inputs from 0 to 32,767 keep the result within an unsigned 16-bit word."),
+    "sprite-manager": (
+        "Animate a character, ship or projectile using one of the eight C64 hardware sprites. "
+        "Call ShowSprite to select a monochrome image and color, then call MoveSprite each "
+        "frame to update its screen coordinates."),
+}
+
+
+def paragraphs(row):
+    text = row["package"]["description"].replace("\r\n", "\n").strip()
+    parts = [p.strip() for p in re.split(r"\n[ \t]*\n", text) if p.strip()]
+    if len(parts) == 1 and row["classification"] == "official" and row["version"] == "1.0.0":
+        example = LAUNCH_EXAMPLES.get(row["name"])
+        if example:
+            parts.append(example)
+    return parts
+
+
+def requires_reu(c):
+    return bool(c.get("reu_kb")) or "REU" in c.get("requires", [])
+
+
+def machine(row, *, compact=False):
     c = row["compatibility"]
     kb = c.get("reu_kb", 0)
-    extra = f"{kb} KiB REU" if kb else "No REU required"
-    return " · ".join([*c["platform"], *c.get("requires", []), extra])
+    parts = [*c["platform"], *(item for item in c.get("requires", []) if item != "REU")]
+    if requires_reu(c):
+        parts.append(f"{kb} KiB REU" if kb and not compact else "REU")
+    return " · ".join(parts)
 
 
 def note(row):
@@ -96,7 +141,7 @@ def badge(row):
 def search_record(row, versions, path, primary):
     api = row["api"]
     words = [row["category"], row["type"], row["publisher"]["login"], row["classification"],
-             row["package"]["description"], row["package"]["license"], machine(row), *row["dependencies"]]
+             *paragraphs(row), row["package"]["license"], machine(row), *row["dependencies"]]
     symbols = list(row["exports"])
     for ns in api.values():
         for item in ns["symbols"]:
@@ -108,7 +153,7 @@ def search_record(row, versions, path, primary):
                 symbols=" ".join(symbols).lower(), text=" ".join(words).lower(),
                 classification=row["classification"], category=row["category"], type=row["type"],
                 status=row["status"], platform=c["platform"], meso=c["meso"],
-                reu="Required" if c.get("reu_kb") else "Not required", published=row["published"],
+                reu="Required" if requires_reu(c) else "Not required", published=row["published"],
                 updated=max(v["published"] for v in versions))
 
 
@@ -147,8 +192,8 @@ class Catalog:
         return f"""<article class="card"{'' if primary else ' hidden'}>
         <div class="row">{artwork(row,self.base)}<div><h3><a href="{path}">{esc(name)}</a></h3>
         <small>v{esc(row["version"])} · {self.publisher(row)}</small></div>{badge(row)}</div>
-        <p>{info}{esc(row["package"]["description"])} {status}</p>
-        <small>{esc(machine(row))}</small>
+        <p>{info}{esc(paragraphs(row)[0])} {status}</p>
+        <small>{esc(machine(row, compact=True))}</small>
         <div class="meta"><span>{esc(row["type"].title())} / {esc(row["category"])}</span>
         <span>{esc(row["package"]["license"])}</span><span>{deps}</span></div></article>"""
 
@@ -176,7 +221,7 @@ class Catalog:
         for name in sorted({r["name"] for r in rows}):
             row = self.current[name]
             section += f'<h2><a href="{self.path(row,False)}">{esc(name)}</a></h2>'
-            section += f'<p>{esc(row["package"]["description"])}</p>' + self.versions(name)
+            section += f'<p>{esc(paragraphs(row)[0])}</p>' + self.versions(name)
             if "maintainer" in row["package"]:
                 section += '<p>Listed maintainer (self-reported) ' + esc(row["package"]["maintainer"]) + '</p>'
         return login, section
@@ -232,9 +277,12 @@ class Catalog:
         if exact:
             self.map_version(r)
         current = self.current[name]
+        summary, *body = paragraphs(r)
+        lead = f'<p class="lead">{esc(summary)}</p>' if body else ""
+        overview = "".join(f"<p>{esc(p)}</p>" for p in body or [summary])
         header = (f'<a href="{self.base}packages/">← All packages</a>'
                   f'<div class="row title">{artwork(r,self.base)}<h1>{esc(name)}</h1>{badge(r)}</div>'
-                  f'<p class="lead">{esc(package["description"])}</p><p>v{esc(ver)} · {self.publisher(r)} · '
+                  f'{lead}<p>v{esc(ver)} · {self.publisher(r)} · '
                   f'{r["published"]} · {esc(package["license"])} · {esc(r["type"])} / {esc(r["category"])}</p>')
         if exact:
             header += f'<p>Version-specific documentation · <a href="{self.path(current,False)}">Package overview</a></p>'
@@ -251,8 +299,9 @@ class Catalog:
             actions += code("\n".join("IMPORT " + n for n in r["exports"]), "Exported namespaces")
         c = r["compatibility"]
         requirements = [("Meso BASIC", c["meso"]), ("Target", machine(r))]
-        if c.get("optional"):
-            requirements.append(("Optional", ", ".join(c["optional"])))
+        optional = [item for item in c.get("optional", []) if item != "REU"]
+        if optional:
+            requirements.append(("Optional", ", ".join(optional)))
         if c.get("mesoconvert"):
             requirements.append(("MesoConvert", c["mesoconvert"]))
         requirements.append(("Archive", f'MPK {r["format"]} · {r["size"]:,} bytes'))
@@ -265,7 +314,8 @@ class Catalog:
         return header + f"""
         <div class="jumps"><a href="#api">API reference</a><a href="#dependencies">Dependencies</a>
         <a href="#versions">Versions</a><a href="#archive">Archive</a></div>
-        <div class="layout"><div><section><h2>{label}</h2>{actions}</section>
+        <div class="layout"><div><section id="overview"><h2>Overview</h2>{overview}</section>
+        <section><h2>{label}</h2>{actions}</section>
         <section id="dependencies"><h2>Dependencies</h2>{self.tree(r)}</section>
         {reference(r,self.path(r))}</div>
         <aside><section><h2>Compatibility</h2><dl>{facts}</dl></section>

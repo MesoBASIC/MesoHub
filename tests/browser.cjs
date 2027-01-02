@@ -89,8 +89,11 @@ async function run(browser) {
   await page.click("#nav a:text('Publish')");
   await capture("step6");
   await goto(views.sprite);
+  assert.match(await page.locator("#overview").innerText(), /projectile/);
+  assert.doesNotMatch(await page.locator("aside").innerText(), /REU/);
   await page.click(".versions a");
   assert.match(page.url(),/sprite-manager\/1\.0\.0\/$/);
+  assert.match(await page.locator("#overview").innerText(), /projectile/);
   await goto(views.dependency);
   await page.click(".tree a");
   assert.match(page.url(),/shared-math\/1\.0\.0\/$/);
@@ -110,7 +113,7 @@ async function run(browser) {
   assert.equal(await count(),6);
   await page.click("#reset");
   for (const [q,n] of Object.entries({"player":1, "VIC-II":2, "MesoBASIC":6, "FlightPaths":1,
-      "Position":1,"Reward":1,"Twice":1,"games":3,"Xyz":0})) {
+      "Position":1,"Reward":1,"Twice":1,"games":3,"projectile":1,"REU":0,"Xyz":0})) {
     await page.fill("#q",q);
     assert.equal(await count(),n,q);
   }

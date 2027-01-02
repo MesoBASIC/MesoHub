@@ -9,7 +9,7 @@ from string import Template
 import tempfile
 from urllib.parse import urlsplit
 
-from catalog import ACTIVE, Catalog, load
+from catalog import ACTIVE, Catalog, load, paragraphs
 from reference import command, code
 from validate import ROOT, check
 
@@ -133,7 +133,7 @@ def render(data, url=URL):
     for name, rows in sorted(catalog.groups.items()):
         for exact, row in [(False,catalog.current[name]), *((True,r) for r in rows)]:
             title = name + (" " + row["version"] if exact else "")
-            page(catalog.path(row,exact)[len(base):], title, row["package"]["description"],
+            page(catalog.path(row,exact)[len(base):], title, paragraphs(row)[0],
                  catalog.detail(row,exact), "detail")
     for pub_id in sorted(catalog.publishers):
         login, body = catalog.profile(pub_id)
