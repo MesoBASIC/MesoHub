@@ -1,0 +1,12 @@
+<p class="eyebrow">Registry policy</p><h1>Security and verification</h1>
+<p class="lead">Check the exact version before building. Every package can affect the machine that runs it.</p>
+<h2>Report privately</h2><p><a href="https://github.com/MesoBASIC/MesoHub/security/advisories/new">Open a private vulnerability report ↗</a> with the version, digest, platform and minimal reproduction. Keep exploits, credentials and private information out of public issues. Read the <a href="https://github.com/MesoBASIC/MesoHub/blob/main/SECURITY.md">security policy</a>.</p>
+<h2>What the registry checks</h2>
+<ul><li><b>Integrity.</b> MesoPack compares size and SHA-256 with the configured snapshot before use. A compromised registry could change both. Schema 1 has no signature guarantee.</li>
+<li><b>Identity.</b> The registration workflow checks the GitHub account or authorized organization delegate and numeric repository ownership. Manifest author and maintainer labels are self-reported.</li>
+<li><b>Structure.</b> Automation checks the manifest, member paths, limits, metadata, namespaces and dependencies. An accepted listing requires maintainer review.</li>
+<li><b>Compiler.</b> The separate kit can regenerate public APIs and compile examples. Pages displays recorded metadata. It never runs the compiler or package code.</li>
+<li><b>Runtime.</b> Emulator trials and physical hardware tests require separate evidence. Review memory writes, inline assembly and dependencies before use. Use disposable media.</li></ul>
+<h2>Read the status</h2><p>Official packages belong to MesoBASIC. Community releases belong to independent publishers. Experimental marks an evolving interface. None of these classifications certifies safety.</p>
+<p>Published versions are eligible for installation. Deprecated versions carry a warning. Withdrawn versions remain for existing locks only. Revoked versions are blocked when known. Stop using them, check dependent projects, update or uninstall and rebuild. Check online because offline caches may be stale.</p>
+<a href="https://github.com/MesoBASIC/MesoHub/security/advisories">Public advisories ↗</a>

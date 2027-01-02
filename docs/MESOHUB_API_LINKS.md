@@ -1,0 +1,9 @@
+# Editor documentation lookup v1
+
+Discover `api-links.json` relative to the configured catalog URL. The schema-1 envelope contains registry (the trusted registry ID), revision and packages. Check that registry and revision match the selected snapshot. Choose a row by exact name, version and sha256. Verify apiSchema and status before use. The row contains url and a namespaces object. Each namespace supplies url plus symbols keyed by the exact compiler-issued ID.
+
+For the initial sprite-manager 1.0.0, read `namespaces["SpriteManager"].symbols["SPRITEMANAGER.MOVESPRITE"]`. Its target is `https://mesobasic.github.io/MesoHub/packages/sprite-manager/1.0.0/#SPRITEMANAGER.MOVESPRITE`. A URL here describes the intended route even when deployment is pending. Preserve the fragment, case and exact version. Reject URLs outside the configured HTTPS origin and base. Do not derive paths from display names.
+
+Join the same registry row’s `api.SpriteManager.symbols` by id for authoritative parameter order, descriptions, location, type, hardware tags and examples. Records link to qualified type keys in the selected release. Complete nested field paths by walking record metadata with cycle detection. A member ID alone cannot identify a version.
+
+Use search.json for candidate discovery only. Its rows contain name, version, url, primary, text, symbols, classification, type, category, status, meso, platform, reu, published and updated. The last two dates mean release registration and newest package registration. Fetch the registry for dependency edges, constraints and lifecycle reasons. Installed metadata and the project lock should drive hover, signature help and completions. If revisions differ, the map is absent or status is revoked, warn or fall back to local documentation. Future editors must require a separate explicit install action. This portal does not install code.

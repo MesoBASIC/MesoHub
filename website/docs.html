@@ -1,0 +1,40 @@
+<p class="eyebrow">Documentation · MesoPack 0.2.0</p><h1>Getting started</h1>
+<p class="lead">Meso BASIC compiles your program for the Commodore 64. MesoPack manages its libraries on your development computer. MesoHub is the public registry and reference.</p>
+<p>Anyone can browse and download public packages without signing in. This walkthrough requires the unpublished development kit with Python 3.11 or later and the kit folder on PATH. On Windows the launcher is <code>mesopack.cmd</code>. For existing BASIC V2 listings, see <a href="${base}about/">MesoConvert and its limits</a>.</p>
+<h2>1. Start with an empty directory</h2>
+<cmd>mkdir first-flight
+cd first-flight
+mesopack init
+mesopack repo add mesohub</cmd>
+<p>The project file describes the target and dependencies. Adding the registry opts this project into anonymous HTTPS access.</p>
+<tutorial><h2>2. Inspect the package</h2>
+<cmd>mesopack search sprite
+mesopack show sprite-manager --repo mesohub
+mesopack help SpriteManager.MoveSprite --repo mesohub</cmd>
+<p>Check the hardware requirements, license, status and source in the <a href="${base}packages/">package catalog</a>. Open a package and follow API reference for parameter types and examples.</p>
+<h2>3. Install and import</h2>
+<cmd>mesopack install sprite-manager==1.0.0
+mesopack verify</cmd>
+<p>Save these lines as <code>main.meso</code>. This call sets the position of sprite zero. Displaying an image also requires pattern data and enabling the sprite.</p>
+<basic>IMPORT SpriteManager
+SpriteManager.MoveSprite(0, 160, 100)</basic>
+<cmd>mesoc main.meso -o first.prg</cmd>
+<p>Run the compiler command with the Windows kit. A package identity selects files on your computer. IMPORT exposes a namespace to the compiler. Only linked routines and required data take space in the C64 program.</p>
+</tutorial><h2 id="diamond">Shared dependencies</h2><tutorial>
+<p>For an optional exercise, install the two educational flight paths. Both require SharedMath.</p>
+<cmd>mesopack install package-a==1.0.0 package-b==1.0.0
+mesopack tree</cmd>
+<pre tabindex="0"><code>Application
+├── PackageA
+│   └── SharedMath
+└── PackageB
+    └── SharedMath</code></pre>
+<p>MesoPack selects one compatible version of the shared package or reports a conflict. When both paths call the same routine the compiler can link it once. GameUtilities also uses SharedMath.</p>
+</tutorial><h2>Lock and restore</h2>
+<cmd>mesopack lock
+mesopack list</cmd>
+<p>Keep <code>mesoproject.toml</code> and <code>meso.lock</code> with the program. On another computer, open that project with the same kit, configure the same source if necessary, then run</p>
+<cmd>mesopack restore
+mesopack verify</cmd>
+<p>With cached archives, <code>mesopack restore --offline</code> works without a connection. Check current advisories before relying on cached status.</p>
+<a href="${base}publish/">Next, publish your own library →</a>

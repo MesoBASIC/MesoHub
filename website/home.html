@@ -1,0 +1,24 @@
+<section class="hero">
+<div><div class="eyebrow"><i></i>Meso BASIC package registry</div>
+<h1>Extend your<br><span>Commodore<span>.</span></span></h1>
+<p>Discover libraries, assets and tools for building native Commodore 64 programs with Meso BASIC.</p>
+$search
+<div class="links"><a href="${base}packages/">Browse packages →</a>
+<a href="${base}docs/">Getting started</a><a href="${base}publish/">Publish a package</a></div></div>
+<img class="machine" src="${base}assets/machine.svg" width="540" height="400" alt="">
+</section>
+<ul class="stats">$stats</ul>
+<section><div class="bar"><h2>Package catalog</h2><a href="${base}packages/">View all packages →</a></div>
+$cards</section>
+<tutorial><section class="split"><div><p class="eyebrow">First install</p><h2>Move a sprite</h2>
+<p>With the development kit on your computer, run these commands in an initialized MesoPack project. Then import the library in your program.</p>
+<a href="${base}docs/">Start a project →</a></div>
+<div><cmd>mesopack repo add mesohub
+mesopack search sprite
+mesopack install sprite-manager==1.0.0</cmd><basic>IMPORT SpriteManager
+SpriteManager.MoveSprite(0, 160, 100)</basic></div></section></tutorial>
+<section class="split"><div><h2>64K was just the beginning.</h2>
+<p>Meso BASIC compiles native 6510 code. MesoConvert helps migrate BASIC V2. MesoPack installs libraries from the MesoHub registry. MesoLSP and MesoStudio are planned. The development tools remain unpublished.</p>
+<a href="${base}about/">Explore the ecosystem →</a></div>
+<div><h2>Share a library</h2><p>Document your public declarations once. After review, the compiler’s signatures and your comments appear here with the version that shipped them.</p>
+<a href="${base}publish/">Publish a package →</a></div></section>

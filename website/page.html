@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>$title · MesoHub</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$path">
+<meta property="og:title" content="$title · MesoHub">
+<meta property="og:type" content="website">
+<meta property="og:url" content="$path">
+<meta property="og:description" content="$description">
+<meta property="og:image" content="${url}assets/social.png">
+<meta property="og:image:alt" content="MesoHub, the Meso BASIC package registry for Commodore programmers">
+<link rel="icon" href="${base}assets/logo.svg">
+<link rel="stylesheet" href="${base}assets/site.css">
+<script src="${base}assets/site.js" defer></script>
+</head>
+<body data-base="$base">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="$base"><img src="${base}assets/logo.svg" width="37" height="34" alt="">Meso<span>Hub</span></a>
+<button id="toggle" hidden aria-expanded="false" aria-controls="nav">Menu ☰</button>
+<nav id="nav" aria-label="Main">$nav<a class="github" href="https://github.com/MesoBASIC/MesoHub">GitHub ↗</a></nav>
+</div></header>
+<main id="main" class="wrap $style">$body</main>
+<div id="feedback" role="status"></div>
+<footer><div class="wrap bar"><div><b>MesoHub</b> · Built by the community. Available to everyone.<br>
+Independent project for Commodore programmers.</div>
+<a href="https://github.com/MesoBASIC/MesoHub/issues">Report a bug or suggest a package ↗</a>
+<a href="${base}security/">Report a vulnerability</a></div></footer>
+</body></html>
